@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ODDS96 VIP HELPER CENTER</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #d4af37;
+            --primary-dark: #b8941f;
+            --bg-dark: #0a0a0f;
+            --bg-card: #151520;
+            --bg-secondary: #1a1a2e;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --success: #00d084;
+            --danger: #ff4757;
+            --warning: #ffa502;
+            --border-radius: 20px;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Login Popup */
+        .login-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .login-popup.hidden {
+            display: none;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.2);
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), #f9d976);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .login-header h2 {
+            color: var(--text-secondary);
+            font-size: 1em;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            background: var(--bg-dark);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            border-radius: 12px;
+            color: var(--bg-dark);
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-btn:active {
+            transform: scale(0.98);
+        }
+
+        .login-btn.verifying {
+            opacity: 0.8;
+        }
+
+        .verify-animation {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(0, 0, 0, 0.3);
+            border-top-color: var(--bg-dark);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .social-login {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .social-login p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-dark);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            color: var(--text-primary);
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:active {
+            transform: scale(0.95);
+            border-color: var(--primary);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        .register-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Main App Container */
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: var(--bg-dark);
+            position: relative;
+            padding-bottom: 80px;
+        }
+
+        /* Header */
+        .app-header {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            padding: 20px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), #f9d976);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .notification-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--bg-dark);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            font-size: 0.7em;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .welcome-text {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        .welcome-text strong {
+            color: var(--text-primary);
+            display: block;
+            font-size: 1.1em;
+            margin-top: 3px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            background: none;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item i {
+            font-size: 1.4em;
+        }
+
+        .nav-item span {
+            font-size: 0.75em;
+            font-weight: 500;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Page */
+        .hero-section {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border-radius: var(--border-radius);
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .hero-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            color: var(--bg-dark);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero-section h1 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .hero-section p {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .service-cards {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .service-card {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .service-card:active {
+            transform: scale(0.98);
+        }
+
+        .service-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            flex-shrink: 0;
+        }
+
+        .service-icon.deposit {
+            background: linear-gradient(135deg, #00d084, #00b894);
+            color: white;
+        }
+
+        .service-icon.withdrawal {
+            background: linear-gradient(135deg, #ff4757, #ff6348);
+            color: white;
+        }
+
+        .service-icon.other {
+            background: linear-gradient(135deg, #ffa502, #e17055);
+            color: white;
+        }
+
+        .service-info h3 {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .service-info p {
+            color: var(--text-secondary);
+            font-size: 0.85em;
+        }
+
+        .how-it-works {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border-radius: var(--border-radius);
+            padding: 25px 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .how-it-works h2 {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .step {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            background: var(--primary);
+            color: var(--bg-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            margin-bottom: 5px;
+            font-size: 1em;
+        }
+
+        .step-content p {
+            color: var(--text-secondary);
+            font-size: 0.85em;
+            line-height: 1.5;
+        }
+
+        /* Profile Page */
+        .profile-header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            color: var(--bg-dark);
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            border: 4px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-edit {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 35px;
+            height: 35px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6em;
+            color: var(--bg-dark);
+            border: 3px solid var(--bg-card);
+        }
+
+        .profile-name {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .profile-id {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .copy-id {
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .vip-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--bg-dark);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 0.95em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .vip-badge:active {
+            transform: scale(0.95);
+        }
+
+        .profile-menu {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .menu-item {
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:active {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .menu-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(212, 175, 55, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .menu-text {
+            flex: 1;
+        }
+
+        .menu-text h4 {
+            font-size: 1em;
+            margin-bottom: 3px;
+        }
+
+        .menu-text p {
+            font-size: 0.8em;
+            color: var(--text-secondary);
+        }
+
+        .menu-arrow {
+            color: var(--text-secondary);
+        }
+
+        /* Requests Page */
+        .requests-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .requests-header h2 {
+            font-size: 1.5em;
+        }
+
+        .new-request-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--bg-dark);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .request-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .request-item {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .request-item:active {
+            transform: scale(0.98);
+        }
+
+        .request-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .request-type-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .request-type-badge.deposit {
+            background: rgba(0, 208, 132, 0.2);
+            color: var(--success);
+        }
+
+        .request-type-badge.withdrawal {
+            background: rgba(255, 71, 87, 0.2);
+            color: var(--danger);
+        }
+
+        .request-type-badge.other {
+            background: rgba(255, 165, 2, 0.2);
+            color: var(--warning);
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .status-badge.pending {
+            background: rgba(255, 165, 2, 0.2);
+            color: var(--warning);
+        }
+
+        .status-badge.approved,
+        .status-badge.success {
+            background: rgba(0, 208, 132, 0.2);
+            color: var(--success);
+        }
+
+        .status-badge.rejected {
+            background: rgba(255, 71, 87, 0.2);
+            color: var(--danger);
+        }
+
+        .request-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .request-detail {
+            background: var(--bg-dark);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .request-detail label {
+            display: block;
+            font-size: 0.75em;
+            color: var(--text-secondary);
+            margin-bottom: 3px;
+        }
+
+        .request-detail span {
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .request-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .request-actions button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit {
+            background: rgba(255, 165, 2, 0.2);
+            color: var(--warning);
+        }
+
+        .btn-delete {
+            background: rgba(255, 71, 87, 0.2);
+            color: var(--danger);
+        }
+
+        /* Mailbox Page */
+        .mailbox-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mail-item {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mail-item.unread {
+            border-left: 4px solid var(--primary);
+        }
+
+        .mail-item:active {
+            transform: scale(0.98);
+        }
+
+        .mail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .mail-subject {
+            font-weight: bold;
+            font-size: 1.05em;
+            flex: 1;
+        }
+
+        .mail-time {
+            font-size: 0.8em;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            margin-left: 10px;
+        }
+
+        .mail-preview {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .unread-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 9999;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            animation: slideUpModal 0.3s ease;
+        }
+
+        @keyframes slideUpModal {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            z-index: 1;
+        }
+
+        .modal-header h3 {
+            font-size: 1.3em;
+        }
+
+        .close-modal {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.2em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-row {
+            margin-bottom: 18px;
+        }
+
+        .form-row label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .form-row input,
+        .form-row select,
+        .form-row textarea {
+            width: 100%;
+            padding: 14px;
+            background: var(--bg-dark);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1em;
+            font-family: inherit;
+        }
+
+        .form-row textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row input:focus,
+        .form-row select:focus,
+        .form-row textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .file-upload {
+            border: 2px dashed rgba(212, 175, 55, 0.5);
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:active {
+            border-color: var(--primary);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .file-upload i {
+            font-size: 2.5em;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .file-upload p {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            border-radius: 12px;
+            color: var(--bg-dark);
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* Settings Page */
+        .settings-section {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .settings-section h3 {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            color: var(--primary);
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info h4 {
+            font-size: 1em;
+            margin-bottom: 3px;
+        }
+
+        .setting-info p {
+            font-size: 0.8em;
+            color: var(--text-secondary);
+        }
+
+        /* Toggle Switch */
+        .toggle {
+            width: 50px;
+            height: 28px;
+            background: var(--bg-dark);
+            border-radius: 14px;
+            position: relative;
+            cursor: pointer;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .toggle.active {
+            background: var(--primary);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .toggle.active .toggle-slider {
+            left: 24px;
+        }
+
+        /* Collab Section */
+        .collab-card {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border-radius: var(--border-radius);
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .collab-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .collab-card p {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .collab-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--bg-dark);
+            border: none;
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .collab-status {
+            margin-top: 20px;
+            padding: 15px;
+            background: var(--bg-dark);
+            border-radius: 12px;
+            display: none;
+        }
+
+        .collab-status.active {
+            display: block;
+        }
+
+        .collab-status h4 {
+            color: var(--success);
+            margin-bottom: 5px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            padding: 15px 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: var(--shadow);
+            z-index: 10001;
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 4em;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app-container {
+                max-width: 100%;
+            }
+            
+            .bottom-nav {
+                max-width: 100%;
+            }
+        }
+
+        /* Hide scrollbar */
+        ::-webkit-scrollbar {
+            width: 0;
+            display: none;
+        }
+
+        * {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Popup -->
+    <div id="loginPopup" class="login-popup">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo">odds 96</div>
+                <h2>VIP HELPER CENTER</h2>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Mobile Number / Email</label>
+                    <input type="text" id="loginId" placeholder="Enter your mobile or email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required>
+                </div>
+                
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <span>Login</span>
+                </button>
+            </form>
+            
+            <div class="social-login">
+                <p>or continue with</p>
+                <div class="social-icons">
+                    <div class="social-icon" onclick="socialLogin('email')">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="social-icon" onclick="socialLogin('google')">
+                        <i class="fab fa-google"></i>
+                    </div>
+                    <div class="social-icon" onclick="socialLogin('telegram')">
+                        <i class="fab fa-telegram-plane"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="register-link">
+                Not registered? <a href="#" onclick="showRegister()">Join Us</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="brand">
+                    <div class="logo">odds 96</div>
+                </div>
+                <button class="notification-btn" onclick="showMailbox()">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notifBadge" style="display: none;">0</span>
+                </button>
+            </div>
+            <div class="welcome-text">
+                Welcome back,
+                <strong id="welcomeName">User</strong>
+            </div>
+        </header>
+
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <div class="hero-section">
+                <div class="hero-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h1>VIP Helper Center</h1>
+                <p>24/7 Premium Support for all your deposit, withdrawal, and gaming issues</p>
+            </div>
+
+            <div class="service-cards">
+                <div class="service-card" onclick="showRequestForm('deposit')">
+                    <div class="service-icon deposit">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Deposit Issue</h3>
+                        <p>Resolve deposit problems quickly</p>
+                    </div>
+                </div>
+
+                <div class="service-card" onclick="showRequestForm('withdrawal')">
+                    <div class="service-icon withdrawal">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Withdrawal Issue</h3>
+                        <p>Fix withdrawal delays & errors</p>
+                    </div>
+                </div>
+
+                <div class="service-card" onclick="showRequestForm('other')">
+                    <div class="service-icon other">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Other Issues</h3>
+                        <p>Any other problems or queries</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="how-it-works">
+                <h2><i class="fas fa-info-circle"></i> How It Works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Select Your Issue</h4>
+                            <p>Choose from deposit, withdrawal, or other issues</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Submit Details</h4>
+                            <p>Fill in required information and upload proof</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Get Resolution</h4>
+                            <p>Our team will resolve your issue within 24 hours</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page">
+            <div class="profile-header">
+                <div class="profile-avatar" onclick="changeAvatar()">
+                    <i class="fas fa-user" id="avatarIcon"></i>
+                    <img id="avatarImage" style="display: none;">
+                    <div class="avatar-edit">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                </div>
+                <div class="profile-name" id="profileName">User Name</div>
+                <div class="profile-id">
+                    ID: <span id="profileUserId">A12B3C</span>
+                    <i class="fas fa-copy copy-id" onclick="copyUserId()"></i>
+                </div>
+                <div class="vip-badge" onclick="setVipLevel()">
+                    <i class="fas fa-crown"></i>
+                    <span>VIP <span id="vipLevel">1</span></span>
+                </div>
+            </div>
+
+            <div class="collab-card">
+                <h3><i class="fas fa-users"></i> Collaborate</h3>
+                <p>Connect with a friend to share benefits</p>
+                <button class="collab-btn" onclick="showCollabModal()">
+                    <i class="fas fa-user-plus"></i>
+                    Add Collab Partner
+                </button>
+                <div class="collab-status" id="collabStatus">
+                    <h4><i class="fas fa-check-circle"></i> Collab Active</h4>
+                    <p id="collabPartner">Partner: -</p>
+                </div>
+            </div>
+
+            <div class="profile-menu">
+                <div class="menu-item" onclick="showChat()">
+                    <div class="menu-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="menu-text">
+                        <h4>Support Chat</h4>
+                        <p>Chat with our support team</p>
+                    </div>
+                    <i class="fas fa-chevron-right menu-arrow"></i>
+                </div>
+
+                <div class="menu-item" onclick="showAbout()">
+                    <div class="menu-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="menu-text">
+                        <h4>About This App</h4>
+                        <p>Learn more about ODDS96</p>
+                    </div>
+                    <i class="fas fa-chevron-right menu-arrow"></i>
+                </div>
+
+                <div class="menu-item" onclick="showHowToUse()">
+                    <div class="menu-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="menu-text">
+                        <h4>How to Use</h4>
+                        <p>User guide and tutorials</p>
+                    </div>
+                    <i class="fas fa-chevron-right menu-arrow"></i>
+                </div>
+
+                <div class="menu-item" onclick="showTerms()">
+                    <div class="menu-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <div class="menu-text">
+                        <h4>Terms & Conditions</h4>
+                        <p>Read our terms of service</p>
+                    </div>
+                    <i class="fas fa-chevron-right menu-arrow"></i>
+                </div>
+
+                <div class="menu-item" onclick="showSettings()">
+                    <div class="menu-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div class="menu-text">
+                        <h4>Settings</h4>
+                        <p>Manage your preferences</p>
+                    </div>
+                    <i class="fas fa-chevron-right menu-arrow"></i>
+                </div>
+
+                <div class="menu-item" onclick="logout()" style="color: var(--danger);">
+                    <div class="menu-icon" style="background: rgba(255, 71, 87, 0.2); color: var(--danger);">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <div class="menu-text">
+                        <h4>Logout</h4>
+                        <p>Sign out from your account</p>
+                    </div>
+                    <i class="fas fa-chevron-right menu-arrow"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Requests Page -->
+        <div id="requestsPage" class="page">
+            <div class="requests-header">
+                <h2>My Requests</h2>
+                <button class="new-request-btn" onclick="showRequestForm()">
+                    <i class="fas fa-plus"></i>
+                    New Request
+                </button>
+            </div>
+            <div class="request-list" id="requestList">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+
+        <!-- Mailbox Page -->
+        <div id="mailboxPage" class="page">
+            <h2 style="margin-bottom: 20px;">Mailbox</h2>
+            <div class="mailbox-list" id="mailboxList">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div id="settingsPage" class="page">
+            <h2 style="margin-bottom: 20px;">Settings</h2>
+            
+            <div class="settings-section">
+                <h3>Notifications</h3>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Push Notifications</h4>
+                        <p>Receive instant alerts</p>
+                    </div>
+                    <div class="toggle active" onclick="toggleSetting(this)">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Email Notifications</h4>
+                        <p>Get updates via email</p>
+                    </div>
+                    <div class="toggle" onclick="toggleSetting(this)">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Privacy</h3>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Profile Visibility</h4>
+                        <p>Show profile to others</p>
+                    </div>
+                    <div class="toggle active" onclick="toggleSetting(this)">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Security</h3>
+                <div class="setting-item" onclick="changePassword()">
+                    <div class="setting-info">
+                        <h4>Change Password</h4>
+                        <p>Update your password</p>
+                    </div>
+                    <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="showPage('home')">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" onclick="showPage('requests')">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Requests</span>
+            </button>
+            <button class="nav-item" onclick="showPage('profile')">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </button>
+            <button class="nav-item" onclick="showPage('mailbox')">
+                <i class="fas fa-envelope"></i>
+                <span>Mailbox</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Request Form Modal -->
+    <div id="requestModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">New Request</h3>
+                <button class="close-modal" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="requestForm">
+                    <input type="hidden" id="requestType" value="deposit">
+                    <input type="hidden" id="editRequestId" value="">
+                    
+                    <div class="form-row">
+                        <label>Amount (₹)</label>
+                        <input type="number" id="requestAmount" placeholder="Enter amount" required>
+                    </div>
+
+                    <div class="form-row" id="utrField">
+                        <label>UTR Number</label>
+                        <input type="text" id="requestUtr" placeholder="Enter UTR number">
+                    </div>
+
+                    <div class="form-row">
+                        <label>ODDS96 Game ID</label>
+                        <input type="text" id="requestGameId" placeholder="Enter your game ID" required>
+                    </div>
+
+                    <div class="form-row" id="descriptionField" style="display: none;">
+                        <label>Describe Your Issue</label>
+                        <textarea id="requestDescription" placeholder="Please describe your problem in detail..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <label>Upload Proof/Screenshot</label>
+                        <div class="file-upload" onclick="document.getElementById('requestImage').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Tap to upload image</p>
+                            <input type="file" id="requestImage" accept="image/*" style="display: none;" onchange="handleFileSelect(this)">
+                        </div>
+                        <div id="fileName" style="margin-top: 10px; color: var(--text-secondary); font-size: 0.9em;"></div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Submit Request
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Collab Modal -->
+    <div id="collabModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Collab Partner</h3>
+                <button class="close-modal" onclick="closeCollabModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <label>Friend's User ID</label>
+                    <input type="text" id="collabFriendId" placeholder="Enter user ID (e.g., A12B3C)">
+                </div>
+                <button class="submit-btn" onclick="sendCollabRequest()">
+                    <i class="fas fa-paper-plane"></i> Send Request
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Success!</span>
+    </div>
+
+    <script src="user.js"></script>
+</body>
+</html>
